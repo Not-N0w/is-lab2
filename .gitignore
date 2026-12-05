@@ -8,7 +8,7 @@ Thumbs.db
 env/*.env
 !env/*.env.example
 
-backend/is-lab1/apache-tomcat-*/
+backend/is-lab2/apache-tomcat-*/
 
 .gradle/
 build/
@@ -29,5 +29,5 @@ logs/
 tmp/
 temp/
 
-backend/is-lab1/apache-tomcat-11.0.26
+backend/is-lab2/apache-tomcat-11.0.26
 TODO

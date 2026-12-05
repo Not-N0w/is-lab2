@@ -64,7 +64,7 @@ export class SpecialFunctionsPage {
       next: () =>
         this.done(
           'addLab',
-          `Лабораторная ${this.labId} добавлена в дисциплину ${this.disciplineId}`,
+          `Lab work ${this.labId} added to discipline ${this.disciplineId}`,
         ),
       error: (e) => this.fail('addLab', e),
     });
@@ -75,7 +75,7 @@ export class SpecialFunctionsPage {
       next: () =>
         this.done(
           'addTop',
-          `10 самых сложных лабораторных добавлены в дисциплину ${this.topDisciplineId}`,
+          `The 10 most difficult lab works were added to discipline ${this.topDisciplineId}`,
         ),
       error: (e) => this.fail('addTop', e),
     });
@@ -88,7 +88,7 @@ export class SpecialFunctionsPage {
   private fail(key: string, e: any) {
     this.status.update((s) => ({
       ...s,
-      [key]: { text: e.error?.message ?? 'Ошибка запроса', ok: false },
+      [key]: { text: e.error?.message ?? 'Request failed', ok: false },
     }));
   }
 

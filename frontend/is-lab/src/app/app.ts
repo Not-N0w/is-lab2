@@ -36,6 +36,7 @@ export class App {
     { label: 'Coordinates', icon: 'pi pi-map-marker', routerLink: '/coordinates' },
     { label: 'Persons', icon: 'pi pi-users', routerLink: '/person' },
     { label: 'Locations', icon: 'pi pi-globe', routerLink: '/location' },
+    { label: 'Import', icon: 'pi pi-upload', routerLink: '/import' },
     { label: 'Special operations', icon: 'pi pi-cog', routerLink: '/special' },
   ];
 

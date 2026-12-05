@@ -1,0 +1,25 @@
+persons:
+  - name: "JMeter Person 02"
+    eyeColor: BLUE
+    hairColor: RED
+    location:
+      x: 1041.25
+      y: 2042.5
+      z: 3043.75
+      name: "JMeter Location 02"
+    height: 170.5
+    nationality: USA
+
+labWorks:
+  - name: "JMeter LabWork 02"
+    coordinates:
+      x: 101
+      y: 202
+    discipline:
+      name: "JMeter Discipline 01"
+      practiceHours: 12
+    description: "Import test"
+    difficulty: HARD
+    minimalPoint: 12.5
+    tunedInWorks: 1
+    author: null

@@ -1,0 +1,71 @@
+coordinates:
+  - x: 10
+    y: 20
+  - x: 10
+    y: 15
+
+locations:
+  - x: 1.5
+    y: 2.5
+    z: 3.5
+    name: "North campus"
+  - x: 4.5
+    y: 5.5
+    z: 6.5
+    name: "South campus"
+
+persons:
+  - name: "Alice"
+    eyeColor: BLUE
+    hairColor: RED
+    location:
+      x: 1.5
+      y: 2.5
+      z: 3.5
+      name: "North campus"
+    height: 170.5
+    nationality: USA
+  - name: "Bob"
+    eyeColor: ORANGE
+    hairColor: WHITE
+    locationId: 30
+    height: 182.0
+    nationality: SPAIN
+
+disciplines:
+  - name: "Algorithms"
+    practiceHours: 32
+  - name: "Databases"
+    practiceHours: 24
+
+labWorks:
+  - name: "Sorting study"
+    coordinates:
+      x: 10
+      y: 20
+    discipline:
+      name: "Algorithms"
+      practiceHours: 32
+    author:
+      name: "Alice"
+      eyeColor: BLUE
+      hairColor: RED
+      location:
+        x: 1.5
+        y: 2.5
+        z: 3.5
+        name: "North campus1"
+      height: 170.5
+      nationality: USA
+    description: "Compare sorting algorithms"
+    difficulty: HARD
+    minimalPoint: 25.0
+    tunedInWorks: 3
+  - name: "SQL practice"
+    coordinatesId: 30
+    disciplineId: 31
+    authorId: 32
+    description: "Relational query exercises"
+    difficulty: VERY_EASY
+    minimalPoint: 18.5
+    tunedInWorks: 2

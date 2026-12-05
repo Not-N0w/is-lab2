@@ -7,6 +7,7 @@ import { CreatePage } from './page/create-page/create-page';
 import { ObjectDetailsPage } from './page/object-details-page/object-details-page';
 import { SpecialFunctionsPage } from './page/special-functions-page/special-functions-page';
 import { EditPage } from './page/edit-page/edit-page';
+import { ImportPage } from './page/import-page/import-page';
 
 const authGuard = () =>
   inject(AuthService).isAuthenticated() || inject(Router).createUrlTree(['/auth']);
@@ -38,6 +39,7 @@ export const routes: Routes = [
       ...entityRoutes('coordinates', 'Coordinates', 'Coordinates'),
       ...entityRoutes('person', 'Persons', 'Person'),
       ...entityRoutes('location', 'Locations', 'Location'),
+      { path: 'import', component: ImportPage },
       { path: 'special', component: SpecialFunctionsPage },
     ],
   },

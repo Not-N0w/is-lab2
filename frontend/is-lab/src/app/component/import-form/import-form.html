@@ -1,0 +1,66 @@
+<div class="import-form">
+  <div class="mode-row">
+    <p-selectbutton [options]="modes" [(ngModel)]="mode" optionLabel="label" optionValue="value"
+                    [allowEmpty]="false" (onChange)="success.set('')" />
+    <p-button icon="pi pi-info-circle" severity="secondary" [rounded]="true" [text]="true"
+              ariaLabel="YAML format help" (onClick)="helpVisible = true" size="large"/>
+  </div>
+
+  <p-dialog header="YAML format" [modal]="true" [(visible)]="helpVisible"
+            [style]="{ width: '36rem', maxWidth: '95vw' }" appendTo="body">
+    <p class="yaml-hint">
+      Use YAML with list sections. Nested values can be written inside the object that uses them.
+      Check the example below.
+    </p>
+
+    <pre class="yaml"><code><span class="sec">labWorks</span><span class="p">:</span>
+  <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="s">"Sorting study"</span>
+    <span class="k">coordinates</span><span class="p">:</span>
+      <span class="k">x</span><span class="p">:</span> <span class="n">10</span>
+      <span class="k">y</span><span class="p">:</span> <span class="n">20</span>
+    <span class="k">discipline</span><span class="p">:</span>
+      <span class="k">name</span><span class="p">:</span> <span class="s">"Algorithms"</span>
+      <span class="k">practiceHours</span><span class="p">:</span> <span class="n">32</span>
+    <span class="k">author</span><span class="p">:</span>
+      <span class="k">name</span><span class="p">:</span> <span class="s">"Alice"</span>
+      <span class="k">eyeColor</span><span class="p">:</span> <span class="e">BLUE</span>
+      <span class="k">height</span><span class="p">:</span> <span class="n">170.5</span>
+      <span class="k">location</span><span class="p">:</span>
+        <span class="k">x</span><span class="p">:</span> <span class="n">1.5</span>
+        <span class="k">y</span><span class="p">:</span> <span class="n">2.5</span>
+        <span class="k">z</span><span class="p">:</span> <span class="n">3.5</span>
+    <span class="k">minimalPoint</span><span class="p">:</span> <span class="n">25.0</span>
+    <span class="k">tunedInWorks</span><span class="p">:</span> <span class="n">3</span></code></pre>
+
+    <p class="yaml-hint">
+      Other sections: <code>coordinates</code>, <code>locations</code>, <code>persons</code>,
+      <code>disciplines</code>. Enum values use <code>UPPERCASE</code> names.
+    </p>
+  </p-dialog>
+
+  @if (mode === 'file') {
+    <div class="field">
+      <label for="yaml-file">YAML file</label>
+      <p-fileupload #fileUpload name="file" mode="basic" accept=".yaml,.yml,application/yaml,text/yaml"
+                    chooseLabel="Choose YAML file" chooseIcon="pi pi-folder-open" [multiple]="false"
+                    [auto]="false" [fileLimit]="1" [maxFileSize]="10485760"
+                    invalidFileTypeMessageSummary="{0}: Invalid file type."
+                    invalidFileTypeMessageDetail="Allowed file types: {0}."
+                    (onSelect)="selectFile($event.currentFiles[0])"
+                    (onClear)="clearSelectedFile()" />
+      <small>YAML files up to 10 MB</small>
+    </div>
+  } @else {
+    <div class="field">
+      <label>YAML</label>
+      <app-yaml-editor [(value)]="yaml" />
+    </div>
+  }
+
+  <div class="actions">
+    <p-button label="Import" icon="pi pi-upload" (onClick)="submit()"
+              [disabled]="!canSubmit()" [loading]="loading()" />
+  </div>
+
+  @if (success()) { <p-message severity="success" [text]="success()" /> }
+</div>

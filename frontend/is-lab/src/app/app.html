@@ -5,6 +5,9 @@
         <div class="user">
           <i class="pi pi-user"></i>
           <span>{{ authService.username() }}</span>
+          <span>|</span>
+          <span [class.admin-role]="authService.role() === 'ADMIN'"
+                [class.user-role]="authService.role() === 'USER'">{{ authService.role() }}</span>
           <p-button label="Logout" icon="pi pi-sign-out" severity="secondary" [text]="true" (onClick)="logout()" />
         </div>
       </ng-template>

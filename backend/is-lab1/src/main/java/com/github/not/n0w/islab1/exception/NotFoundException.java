@@ -1,7 +1,0 @@
-package com.github.not.n0w.islab1.exception;
-
-public class NotFoundException extends RuntimeException {
-    public NotFoundException(String message) {
-        super(message);
-    }
-}

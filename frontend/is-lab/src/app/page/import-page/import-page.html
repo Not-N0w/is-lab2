@@ -1,0 +1,8 @@
+<div class="page">
+  <h2>Import</h2>
+  <app-import-form (imported)="history.reload()" />
+  <section class="history">
+    <h3>Import history</h3>
+    <app-import-history-table #history />
+  </section>
+</div>

@@ -27,14 +27,14 @@ function messageFromBody(body: any): string | null {
 
 export function serverErrorMessage(e: unknown): string {
   if (!(e instanceof HttpErrorResponse)) {
-    return e instanceof Error ? e.message : 'Неизвестная ошибка';
+    return e instanceof Error ? e.message : 'Unknown error';
   }
   if (e.status === 0) {
-    return 'Сервер недоступен';
+    return 'Server unavailable';
   }
   return (
     messageFromBody(e.error) ??
-    (e.statusText && e.statusText !== 'OK' ? `${e.status} ${e.statusText}` : `Ошибка ${e.status}`)
+    (e.statusText && e.statusText !== 'OK' ? `${e.status} ${e.statusText}` : `Error ${e.status}`)
   );
 }
 

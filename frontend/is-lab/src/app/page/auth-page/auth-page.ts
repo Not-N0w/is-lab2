@@ -11,7 +11,7 @@ import { serverErrorMessage } from '../../service/error.service';
 
 @Component({
   selector: 'app-auth-page',
-  imports: [FormsModule, InputText, Password, Button, Message],
+  imports: [FormsModule, InputText, Password, Button],
   templateUrl: './auth-page.html',
   styleUrl: './auth-page.scss',
 })
