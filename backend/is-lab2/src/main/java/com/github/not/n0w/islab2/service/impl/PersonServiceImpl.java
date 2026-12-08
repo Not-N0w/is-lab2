@@ -13,6 +13,9 @@ import com.github.not.n0w.islab2.service.LocationService;
 import com.github.not.n0w.islab2.service.PersonService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.CannotAcquireLockException;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -104,6 +107,10 @@ public class PersonServiceImpl implements PersonService {
         return location;
     }
 
+    @Retryable(
+            retryFor = { CannotAcquireLockException.class},
+            maxAttempts = 5,
+            backoff = @Backoff(delay = 50, random = true))
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public Integer createPerson(PersonRequestDto personDto) {
@@ -135,7 +142,7 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void deletePerson(Integer id, boolean isDeleteStrategy) {
         Person person = getPersonById(id);
         if (!labWorkRepository.findAllByAuthor_Id(id).isEmpty()) {
@@ -152,7 +159,7 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updatePerson(PersonRequestDto person, Integer id, boolean isDeleteStrategy) {
         Person personEntity = getPersonById(id);
         Location oldLocation = personEntity.getLocation();

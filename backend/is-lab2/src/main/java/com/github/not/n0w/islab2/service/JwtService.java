@@ -1,10 +1,10 @@
 package com.github.not.n0w.islab2.service;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import com.github.not.n0w.islab2.model.dto.AuthResponse;
+import com.github.not.n0w.islab2.model.user.UserEntity;
 
 public interface JwtService {
-    String generateAccessToken(String username);
-    String generateRefreshToken(String username);
-    String extractUsername(String jwt);
-    boolean validateToken(String jwt, UserDetails user, String type);
+    String generateAccessToken(UserEntity user);
+    AuthResponse generateTokens(UserEntity user);
+    UserEntity validateToken(String jwt, String type);
 }

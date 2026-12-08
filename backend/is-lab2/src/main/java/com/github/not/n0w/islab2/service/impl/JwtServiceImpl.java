@@ -1,14 +1,14 @@
 package com.github.not.n0w.islab2.service.impl;
 
+import com.github.not.n0w.islab2.model.dto.AuthResponse;
+import com.github.not.n0w.islab2.model.user.UserEntity;
+import com.github.not.n0w.islab2.repository.UserRepository;
 import com.github.not.n0w.islab2.service.JwtService;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -16,65 +16,51 @@ import java.time.Instant;
 import java.util.Date;
 
 @Service
-@Slf4j
 public class JwtServiceImpl implements JwtService {
+    private final UserRepository userRepository;
     private final SecretKey secretKey;
     private final int accessTtlSec;
     private final int refreshTtlSec;
 
     public JwtServiceImpl(@Value("${security.jwt.secret.key}") String secret,
                           @Value("${security.jwt.expiration.sec}") int accessTtlSec,
-                          @Value("${security.jwt.expiration.refresh.sec}") int refreshTtlSec) {
+                          @Value("${security.jwt.expiration.refresh.sec}") int refreshTtlSec, UserRepository userRepository) {
+        this.userRepository = userRepository;
         this.secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
         this.accessTtlSec = accessTtlSec;
         this.refreshTtlSec = refreshTtlSec;
     }
 
     @Override
-    public String extractUsername(String jwt) {
-        return extractClaims(jwt).getPayload().getSubject();
-    }
-
-
-    private Jws<Claims> extractClaims(String token) {
-        return Jwts.parser()
-                .verifyWith(secretKey)
-                .build()
-                .parseSignedClaims(token);
+    public AuthResponse generateTokens(UserEntity user) {
+        return new AuthResponse(generateAccessToken(user), generateToken(user, "refresh", refreshTtlSec));
     }
 
     @Override
-    public String generateRefreshToken(String username) {
-        return generateToken(username, "refresh");
+    public String generateAccessToken(UserEntity user) {
+        return generateToken(user, "access", accessTtlSec);
     }
 
-    @Override
-    public String generateAccessToken(String username) {
-        return generateToken(username, "access");
-    }
-
-
-    private String generateToken(String username, String type) {
-        int expirationTime = type.equals("access") ? this.accessTtlSec : this.refreshTtlSec;
-        Date expiryDate = Date.from(
-                Instant.ofEpochMilli(System.currentTimeMillis() + expirationTime * 1000L)
-        );
-
+    private String generateToken(UserEntity user, String type, int ttlSeconds) {
+        Instant now = Instant.now();
         return Jwts.builder()
-                .subject(username)
-                .issuedAt(Date.from(Instant.now()))
+                .subject(user.getUsername())
+                .claim("uid", user.getId())
+                .issuedAt(Date.from(now))
                 .claim("type", type)
-                .expiration(expiryDate)
+                .expiration(Date.from(now.plusSeconds(ttlSeconds)))
                 .signWith(secretKey)
                 .compact();
     }
 
-    public boolean validateToken(String token, UserDetails user, String type) {
-        Jws<Claims> claims = extractClaims(token);
-        String tokenType = claims.getPayload().get("type").toString();
-        String username = claims.getPayload().getSubject();
-
-        return username.equals(user.getUsername()) && tokenType.equals(type);
+    @Override
+    public UserEntity validateToken(String token, String type) {
+        var claims = Jwts.parser().verifyWith(secretKey).require("type", type)
+                .build().parseSignedClaims(token).getPayload();
+        Integer id = claims.get("uid", Integer.class);
+        if (id == null) throw new JwtException("Missing user ID");
+        return userRepository.findById(id)
+                .filter(user -> user.getUsername().equals(claims.getSubject()))
+                .orElseThrow(() -> new JwtException("Invalid token user"));
     }
-
 }

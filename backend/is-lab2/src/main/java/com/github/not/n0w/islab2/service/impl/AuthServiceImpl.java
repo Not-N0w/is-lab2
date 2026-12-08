@@ -2,25 +2,22 @@ package com.github.not.n0w.islab2.service.impl;
 
 import com.github.not.n0w.islab2.model.dto.AuthResponse;
 import com.github.not.n0w.islab2.service.AuthService;
+import com.github.not.n0w.islab2.service.JwtService;
+import com.github.not.n0w.islab2.service.UserService;
 import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class AuthServiceImpl implements AuthService {
-    private final JwtServiceImpl jwtService;
+    private final JwtService jwtService;
     private final AuthenticationManager authManager;
-    private final UserDetailsService userDetailsService;
+    private final UserService userService;
 
     @Override
     public AuthResponse authenticate(String username, String password) {
@@ -29,23 +26,15 @@ public class AuthServiceImpl implements AuthService {
         } catch (AuthenticationException e) {
             throw new BadCredentialsException("Wrong username or password");
         }
-        return new AuthResponse(
-                jwtService.generateAccessToken(username),
-                jwtService.generateRefreshToken(username)
-        );
+        return jwtService.generateTokens(userService.getUserByUsername(username));
     }
 
     @Override
     public String refreshToken(String refreshToken) {
         try {
-            String username = jwtService.extractUsername(refreshToken);
-            UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-            if (jwtService.validateToken(refreshToken, userDetails, "refresh")) {
-                return jwtService.generateAccessToken(username);
-            }
-        } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
+            return jwtService.generateAccessToken(jwtService.validateToken(refreshToken, "refresh"));
+        } catch (JwtException | IllegalArgumentException e) {
             throw new BadCredentialsException("Invalid refresh token", e);
         }
-        throw new BadCredentialsException("Invalid refresh token");
     }
 }

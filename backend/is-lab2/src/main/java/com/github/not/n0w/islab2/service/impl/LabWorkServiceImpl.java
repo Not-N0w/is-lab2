@@ -145,7 +145,7 @@ public class LabWorkServiceImpl implements LabWorkService {
     }
 
     @Override
-    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void deleteLabWork(Integer id, boolean isDeleteStrategy) {
         LabWork labWork = getLabWorkById(id);
         Coordinates coordinates = labWork.getCoordinates();
@@ -170,7 +170,7 @@ public class LabWorkServiceImpl implements LabWorkService {
     }
 
     @Override
-    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updateLabWork(LabWorkRequestDto dto, Integer id, boolean isDeleteStrategy) {
         LabWork labWork = getLabWorkById(id);
         Coordinates oldCoordinates = labWork.getCoordinates();
@@ -222,7 +222,7 @@ public class LabWorkServiceImpl implements LabWorkService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void addLabToDiscipline(Integer labId, Integer disciplineId) {
         getLabWorkById(labId);
         disciplineService.getDisciplineById(disciplineId);
@@ -230,7 +230,7 @@ public class LabWorkServiceImpl implements LabWorkService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void addTopLabsToDiscipline(Integer disciplineId) {
         disciplineService.getDisciplineById(disciplineId);
         labWorkRepository.addTopLabsToDiscipline(disciplineId);

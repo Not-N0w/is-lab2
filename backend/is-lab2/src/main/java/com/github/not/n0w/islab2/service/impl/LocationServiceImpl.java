@@ -10,6 +10,9 @@ import com.github.not.n0w.islab2.repository.PersonRepository;
 import com.github.not.n0w.islab2.service.LocationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.CannotAcquireLockException;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -70,6 +73,11 @@ public class LocationServiceImpl implements LocationService {
         );
     }
 
+
+    @Retryable(
+            retryFor = { CannotAcquireLockException.class},
+            maxAttempts = 5,
+            backoff = @Backoff(delay = 50, random = true))
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public Integer createLocation(LocationRequestDto locationDto) {
@@ -100,7 +108,7 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
-    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updateLocation(LocationRequestDto location, Integer id) {
         Location locationEntity = getLocationById(id);
         Location candidate = Location.builder()

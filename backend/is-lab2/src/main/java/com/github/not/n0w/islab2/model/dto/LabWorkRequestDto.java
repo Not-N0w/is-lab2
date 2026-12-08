@@ -53,6 +53,4 @@ public class LabWorkRequestDto {
     public boolean isDisciplinePresent() {
         return discipline != null || disciplineId != null;
     }
-
-
 }
