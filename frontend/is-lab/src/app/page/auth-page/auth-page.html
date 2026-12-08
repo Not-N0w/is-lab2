@@ -15,8 +15,17 @@
   <p class="required-note"><span class="required">*</span> Required field</p>
 
   <div class="buttons">
-    <p-button label="Sign in" (onClick)="login()" [disabled]="!canSubmit()" [loading]="loading()" />
-    <p-button label="Sign up" severity="secondary" (onClick)="register()"
+    <p-button label="Sign in" (onClick)="submit('login')" [disabled]="!canSubmit()" [loading]="loading()" />
+    <p-button label="Sign up" severity="secondary" (onClick)="submit('register')"
               [disabled]="!canSubmit()" [loading]="loading()" />
   </div>
+
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+
+  <div class="yandex-auth-wrapper" id="yandex-button"></div>
+  @if (yandexError()) {
+    <p role="alert">{{ yandexError() }}</p>
+    <p-button label="Retry Yandex sign-in" severity="secondary" (onClick)="yandexLogin()" />
+  }
+
 </div>
