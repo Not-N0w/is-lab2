@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Yandex sign-in</title>
+</head>
+<body>
+  <p>Completing Yandex sign-in…</p>
+  <script>
+    const result = new URLSearchParams(window.location.hash.slice(1));
+    sessionStorage.setItem('yandex-callback', JSON.stringify({
+      accessToken: result.get('access_token'),
+      state: result.get('state')
+    }));
+    window.location.replace('/auth');
+  </script>
+</body>
+</html>

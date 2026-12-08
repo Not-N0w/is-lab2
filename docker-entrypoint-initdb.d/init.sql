@@ -1,7 +1,21 @@
+
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE import_item (
+    id SERIAL,
+    status VARCHAR(30),
+    user_id INTEGER REFERENCES users(id) ON DELETE RESTRICT,
+    objects_count INTEGER CHECK(objects_count >= 0)
+);
+
+CREATE TABLE roles (
+   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+   name VARCHAR(50) NOT NULL CHECK (name <> ''),
+   PRIMARY KEY (user_id, name)
 );
 
 CREATE TABLE coordinates (

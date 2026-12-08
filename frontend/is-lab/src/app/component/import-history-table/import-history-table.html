@@ -1,0 +1,43 @@
+<p-table [value]="history()" dataKey="id" [paginator]="true" [rows]="10">
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="id">
+        <div class="th">ID <p-sortIcon field="id" />
+          <p-columnFilter type="text" field="id" display="menu" matchMode="exact"
+                          [showMatchModes]="false" [showOperator]="false" [showAddButton]="false" />
+        </div>
+      </th>
+      <th pSortableColumn="status">
+        <div class="th">Status <p-sortIcon field="status" />
+          <p-columnFilter type="text" field="status" display="menu" matchMode="exact"
+                          [showMatchModes]="false" [showOperator]="false" [showAddButton]="false" />
+        </div>
+      </th>
+      <th pSortableColumn="username">
+        <div class="th">User <p-sortIcon field="username" />
+          <p-columnFilter type="text" field="username" display="menu"
+                          [showMatchModes]="false" [showOperator]="false" [showAddButton]="false" />
+        </div>
+      </th>
+      <th pSortableColumn="objectsCount">
+        <div class="th">Objects added <p-sortIcon field="objectsCount" />
+          <p-columnFilter type="text" field="objectsCount" display="menu" matchMode="exact"
+                          [showMatchModes]="false" [showOperator]="false" [showAddButton]="false" />
+        </div>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-item>
+    <tr>
+      <td>{{ item.id }}</td>
+      <td><p-tag [severity]="statusTagSeverity(item.status)" [value]="item.status" /></td>
+      <td>{{ item.username }}</td>
+      <td>{{ item.status === 'SUCCESS' ? item.objectsCount : '—' }}</td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr><td colspan="4">No records found</td></tr>
+  </ng-template>
+</p-table>
