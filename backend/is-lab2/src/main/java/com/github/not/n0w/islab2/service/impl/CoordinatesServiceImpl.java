@@ -50,7 +50,7 @@ public class CoordinatesServiceImpl implements CoordinatesService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void deleteCoordinates(Integer id) {
         Coordinates coordinates = getCoordinatesById(id);
         if (labWorkRepository.existsLabWorkByCoordinates_Id(id)) {
@@ -60,7 +60,7 @@ public class CoordinatesServiceImpl implements CoordinatesService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void updateCoordinates(CoordinatesRequestDto dto, Integer id) {
         Coordinates coordinates = getCoordinatesById(id);
         coordinates.setX(dto.getX());

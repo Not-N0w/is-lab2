@@ -21,6 +21,9 @@ public class UserEntity {
     @Column(name = "password")
     private String passwordHash;
 
+    @Column(name = "yandex_id")
+    private String yandexId;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

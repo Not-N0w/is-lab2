@@ -50,7 +50,7 @@ public class DisciplineServiceImpl implements DisciplineService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void deleteDiscipline(Integer id) {
         Discipline discipline = getDisciplineById(id);
         if (labWorkRepository.existsLabWorkByDiscipline_Id(id)) {
@@ -60,7 +60,7 @@ public class DisciplineServiceImpl implements DisciplineService {
     }
 
     @Override
-    @Transactional
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void updateDiscipline(DisciplineRequestDto dto, Integer id) {
         Discipline discipline = getDisciplineById(id);
         discipline.setName(dto.getName());
